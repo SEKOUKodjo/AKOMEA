@@ -31,3 +31,6 @@ rapport_*.pdf
 *.swp
 .DS_Store
 Thumbs.db
+
+# ===== Archives livrables =====
+*.zip
