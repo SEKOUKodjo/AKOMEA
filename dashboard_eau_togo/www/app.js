@@ -8,6 +8,36 @@
   let theme = store.get("sad_theme", "light");
   let page = "accueil";
 
+
+  // ---------------- Highcharts : rendu, langue, texte central des anneaux
+  window.hcRender = function (id, opts, lg) {
+    if (!window.Highcharts) return;
+    Highcharts.charts.forEach((c, i) => { if (c && !document.body.contains(c.renderTo)) { c.destroy(); } });
+    Highcharts.setOptions({ lang: lg === "fr" ? {
+      decimalPoint: ",", thousandsSep: " ", downloadPNG: "Télécharger en PNG", downloadJPEG: "Télécharger en JPEG",
+      downloadSVG: "Télécharger en SVG", contextButtonTitle: "Exporter le graphique", noData: "Aucune donnée" } : {
+      decimalPoint: ".", thousandsSep: ",", downloadPNG: "Download PNG", downloadJPEG: "Download JPEG",
+      downloadSVG: "Download SVG", contextButtonTitle: "Export chart", noData: "No data" } });
+    const center = opts._center; delete opts._center;
+    if (center) {
+      opts.chart.events = { render: function () {
+        const s = this.series[0]; if (!s || !s.center) return;
+        if (this._ct) this._ct.destroy();
+        const cx = this.plotLeft + s.center[0], cy = this.plotTop + s.center[1];
+        this._ct = this.renderer.text(center.html, cx, cy, true)
+          .css({ color: center.color, fontSize: "15px", textAlign: "center", lineHeight: "16px" })
+          .attr({ align: "center", zIndex: 6 }).add();
+        const bb = this._ct.getBBox(); this._ct.attr({ y: cy - bb.height / 2 + 12 });
+      } };
+    }
+    const el = document.getElementById(id);
+    if (el) Highcharts.chart(el, opts);
+  };
+  function reflowCharts() {
+    if (!window.Highcharts) return;
+    Highcharts.charts.forEach((c) => { if (c && c.renderTo.offsetParent !== null) c.reflow(); });
+  }
+
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.setAttribute("data-bs-theme", theme);
@@ -57,6 +87,16 @@
       theme = theme === "dark" ? "light" : "dark"; store.set("sad_theme", theme); applyTheme();
       if (window.Shiny) Shiny.setInputValue("theme", theme);
     });
+    const fp = document.getElementById("filter-panel");
+    document.getElementById("filter-btn").addEventListener("click", (e) => {
+      e.stopPropagation(); fp.classList.toggle("open");
+      document.getElementById("filter-btn").classList.toggle("on", fp.classList.contains("open"));
+    });
+    document.addEventListener("click", (e) => {
+      if (fp.classList.contains("open") && !fp.contains(e.target) && !e.target.closest(".selectize-dropdown")) {
+        fp.classList.remove("open"); document.getElementById("filter-btn").classList.remove("on");
+      }
+    });
     document.getElementById("burger").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("open");
     });
@@ -65,10 +105,19 @@
   $(document).on("shiny:sessioninitialized", () => { send(); });
   // re-traduit les libelles re-rendus par le serveur (updates)
   $(document).on("shiny:value shiny:inputchanged", () => { setTimeout(translate, 0); });
+  // indicateur de filtre actif
+  $(document).on("shiny:inputchanged", (ev) => {
+    if (ev.name === "f_region" || ev.name === "f_pref") {
+      setTimeout(() => {
+        const on = ($("#f_region").val() || "") !== "" || ($("#f_pref").val() || "") !== "";
+        document.getElementById("filter-dot").classList.toggle("show", on);
+      }, 0);
+    }
+  });
   // redimensionne les graphiques quand un onglet devient visible
   $(document).on("shiny:visualchange shiny:value", () => {
     setTimeout(() => document.querySelectorAll(".js-plotly-plot").forEach((g) => {
       if (g.offsetParent !== null && window.Plotly) Plotly.Plots.resize(g);
-    }), 60);
+    }) || reflowCharts(), 60);
   });
 })();

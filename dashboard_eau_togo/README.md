@@ -38,7 +38,15 @@ proposé par défaut : variable d'environnement `SAD_FOND=clair|sombre|sat|osm|a
 | **Recommandations & simulation** | Obj. 5 | Simulation d'investissement : maintenance puis forages neufs, budget, plan par canton (CSV), coûts unitaires et sources, recommandations |
 
 Chaque onglet a un bouton **Détails** : contexte, méthode, constats calculés en direct et limites.
-Le bandeau du ministère reste **figé** en haut de l'écran. Un filtre **Région / Préfecture** s'applique à tous les onglets.
+Le bandeau du ministère reste **figé** en haut de l'écran. Le bouton **Filtres** du bandeau (après la langue et le thème)
+ouvre le panneau Région / Préfecture, qui s'applique à tous les onglets ; un point orange signale un filtre actif.
+
+Les graphiques utilisent **Highcharts** (anneaux, camemberts, barres) : un clic sur une modalité de la légende la masque.
+Les cartes restent en Plotly (MapLibre). L'onglet Recommandations produit un **rapport PDF** décrivant le scénario choisi
+(paramètres, résultats, investissement par région, cantons prioritaires, propositions, coûts et sources).
+
+> **Licence Highcharts :** gratuite pour un usage personnel, scolaire ou non commercial. Un déploiement officiel par
+> un ministère ou un organisme peut nécessiter une licence (www.highcharts.com/license).
 
 ## Normes retenues
 
@@ -104,14 +112,16 @@ Le journal complet du traitement est enregistré dans `data/processed/meta.json`
 dashboard_eau_togo/
 ├── app.py            # interface + serveur Shiny
 ├── data.py           # chargement, agrégations, score de priorité, simulation
-├── charts.py         # graphiques et cartes Plotly (thème clair / sombre)
+├── charts.py         # graphiques Highcharts (thème clair / sombre)
+├── maps.py           # cartes Plotly / MapLibre
+├── report.py         # rapport PDF de simulation (reportlab)
 ├── details.py        # contenu des fenêtres « Détails » (FR / EN)
 ├── i18n.py           # traductions
 ├── config.py         # ministère, normes, coûts unitaires, palette
 ├── data_prep.py      # pipeline de traitement (données brutes -> parquet)
 ├── data/raw/         # données sources (inventaires, RGPH, COSO, grille FRI, limites)
 ├── data/processed/   # données prêtes pour l'application
-└── www/              # styles.css, app.js, plotly.min.js, logos
+└── www/              # styles.css, app.js, plotly.min.js, hc/ (Highcharts), logos
 ```
 
 Le nom du ministère et les autres paramètres se modifient dans `config.py`.

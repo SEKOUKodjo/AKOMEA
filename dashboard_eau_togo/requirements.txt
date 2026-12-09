@@ -6,6 +6,7 @@ pandas>=2.0
 numpy>=1.24
 pyarrow>=14          # lecture des fichiers .parquet
 faicons>=0.2
+reportlab>=4.0       # rapport PDF de simulation
 # --- pretraitement uniquement (python data_prep.py)
 openpyxl>=3.1
 unidecode>=1.3
