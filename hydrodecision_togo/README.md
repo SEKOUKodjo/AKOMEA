@@ -1,4 +1,6 @@
-# SAD Eau Togo : tableau de bord d'aide à la décision pour l'accès à l'eau potable
+# HydroDecision Togo : aide à la décision pour l'accès à l'eau potable
+
+*HydroDecision Togo, decision support for drinking water access*
 
 Application **Shiny for Python**, bilingue (**français / anglais**), avec un thème **clair / sombre**.
 Elle dresse un diagnostic de l'accès à l'eau potable au Togo et propose des recommandations chiffrées
@@ -24,7 +26,7 @@ python data_prep.py
 
 Les fonds de carte (Clair, Sombre, Satellite, OSM) se chargent depuis internet et **ne demandent aucune clé API**
 (CARTO GL, Esri World Imagery, OpenStreetMap). L'option **Sans fond** fonctionne hors ligne. Pour changer le fond
-proposé par défaut : variable d'environnement `SAD_FOND=clair|sombre|sat|osm|aucun`.
+proposé par défaut : variable d'environnement `HYDRO_FOND=clair|sombre|sat|osm|aucun`.
 
 ## Onglets
 
@@ -109,7 +111,7 @@ Le journal complet du traitement est enregistré dans `data/processed/meta.json`
 ## Structure
 
 ```
-dashboard_eau_togo/
+hydrodecision_togo/
 ├── app.py            # interface + serveur Shiny
 ├── data.py           # chargement, agrégations, score de priorité, simulation
 ├── charts.py         # graphiques Highcharts (thème clair / sombre)

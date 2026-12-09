@@ -9,8 +9,8 @@ from __future__ import annotations
 # ---------------------------------------------------------------------------
 import os
 
-APP_NAME = "SAD EAU TOGO"
-FOND_DEFAUT = os.environ.get("SAD_FOND", "clair")  # clair | sombre | sat | osm | aucun
+APP_NAME = "HydroDecision Togo"
+FOND_DEFAUT = os.environ.get("HYDRO_FOND", "clair")  # clair | sombre | sat | osm | aucun
 MINISTERE = {
     "fr": "Ministère de l'Eau et de l'Hydraulique Villageoise",
     "en": "Ministry of Water and Village Hydraulics",

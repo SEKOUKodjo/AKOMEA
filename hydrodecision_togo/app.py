@@ -674,7 +674,7 @@ def server(input, output, session):
                               ("cout_total", "c_cout", "M"), ("gain", "c_gain", "int")], lg, max_rows=15,
                           badge_col="classe")
 
-    @render.download(filename=lambda: f"plan_intervention_eau_togo_{input.sim_horizon()}.csv")
+    @render.download(filename=lambda: f"hydrodecision_togo_plan_{input.sim_horizon()}.csv")
     def dl_plan():
         d = sim()
         cols = ["rang", "region", "prefecture", "commune", "canton", "classe", "score", "pop_h", "cap_avant", "n_rehab",
@@ -683,7 +683,7 @@ def server(input, output, session):
         d[cols].round(1).to_csv(buf, index=False, sep=";", encoding="utf-8")
         yield "﻿" + buf.getvalue()
 
-    @render.download(filename=lambda: f"simulation_eau_togo_{input.sim_horizon()}_{lang.get()}.pdf",
+    @render.download(filename=lambda: f"hydrodecision_togo_simulation_{input.sim_horizon()}_{lang.get()}.pdf",
                      media_type="application/pdf")
     def dl_pdf():
         d = sim()

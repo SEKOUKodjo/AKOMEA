@@ -28,7 +28,7 @@ T: dict[str, tuple[str, str]] = {
     "details": ("Détails", "Details"),
     "close": ("Fermer", "Close"),
     "theme": ("Thème", "Theme"),
-    "app_sub": ("Aide à la décision · Eau potable", "Decision support · Drinking water"),
+    "app_sub": ("Aide à la décision pour l'accès à l'eau potable", "Decision support for drinking water access"),
     # --- titres de page
     "t_accueil": ("Accès à l'eau potable au Togo : vue d'ensemble", "Drinking water access in Togo: overview"),
     "t_parc": ("État du parc hydraulique et fonctionnalité", "Water infrastructure status and functionality"),

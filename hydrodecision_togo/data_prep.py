@@ -1,6 +1,6 @@
 """
 =============================================================================
- SAD EAU POTABLE - TOGO  |  Pipeline de traitement des donnees
+ HYDRODECISION TOGO  |  Pipeline de traitement des donnees
 -----------------------------------------------------------------------------
  Lit les donnees brutes (data/raw), les nettoie, les harmonise, les croise
  (population, risque d'inondation, projet COSO) et exporte des fichiers

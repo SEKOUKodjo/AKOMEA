@@ -1,4 +1,4 @@
-// Navigation, langue (FR/EN) et theme (clair/sombre) - SAD Eau Togo
+// Navigation, langue (FR/EN) et theme (clair/sombre) - HydroDecision Togo
 (function () {
   const store = {
     get: (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } },
